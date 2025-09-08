@@ -1,8 +1,8 @@
 // middleware.ts
 import { NextResponse, NextRequest } from "next/server";
-import jwt from "jsonwebtoken";
+import { jwtVerify } from "jose";
 
-const jwtSecretKey = process.env.JWT_SECRET_KEY as string;
+const jwtSecretKey = "task$manager%bac%kendforMushinLab";
 
 export function middleware(req: NextRequest) {
   const { cookies, nextUrl } = req;
@@ -24,7 +24,8 @@ export function middleware(req: NextRequest) {
 
   try {
     // Verify token
-    jwt.verify(token, jwtSecretKey);
+    const secret = new TextEncoder().encode(jwtSecretKey)
+    jwtVerify(token, secret)
 
     // Allow request to proceed
     return NextResponse.next();

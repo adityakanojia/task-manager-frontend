@@ -11,6 +11,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.87.1",
     "bcrypt": "^6.0.0",
+    "jose": "^6.1.0",
     "jsonwebtoken": "^9.0.2",
     "next": "14.2.32",
     "next-auth": "^4.24.11",

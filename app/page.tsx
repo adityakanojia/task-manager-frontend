@@ -1,9 +1,9 @@
-import Image from "next/image";
+import HomePageWrapperComponent from "./homePageWrapperComponent";
 
 export default function Home() {
   return (
    <>
-      <h1 className="text-xl">hello</h1>
+      <HomePageWrapperComponent />
    </> 
   );
 }
